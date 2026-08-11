@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>课程幻灯片</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="assets/katex.min.css" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/grid.css" />
+    <style>
+      body {
+        font-size: 16pt;
+      }
+
+      @page {
+        size: 10in 7.5in;
+        margin: 0;
+      }
+
+      .remark-slide-content {
+        font-size: 1.08em;
+        line-height: 1.32;
+      }
+
+      .remark-slide-content h1 {
+        font-size: 1.74em;
+      }
+
+      .remark-slide-content h2 {
+        font-size: 1.34em;
+      }
+
+      .remark-slide-content h3 {
+        font-size: 1.18em;
+      }
+
+      ul > li,
+      ol > li {
+        margin: 0.5em 0;
+      }
+
+      html.print-pdf-mode,
+      body.print-pdf-mode {
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+
+      body.print-pdf-mode .remark-notes-area,
+      body.print-pdf-mode .remark-top-area,
+      body.print-pdf-mode .remark-bottom-area {
+        display: none !important;
+      }
+
+      body.print-pdf-mode .remark-slides-area {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+      }
+
+      body.print-pdf-mode .remark-slide-container {
+        display: block !important;
+        position: relative !important;
+        width: 10in !important;
+        height: 7.5in !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      body.print-pdf-mode .remark-slide-scaler {
+        position: relative !important;
+        width: 10in !important;
+        height: 7.5in !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
+        box-shadow: none !important;
+      }
+
+      body.print-pdf-mode .remark-slide {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      body.print-pdf-mode .remark-slide-content {
+        min-height: 7.5in !important;
+        box-sizing: border-box;
+      }
+
+      body.print-pdf-mode .remark-slide-number {
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <textarea id="source"></textarea>
+    <script src="assets/remark-latest.min.js"></script>
+    <script src="assets/auto-render.min.js"></script>
+    <script src="assets/katex.min.js"></script>
+
+    <script type="text/javascript">
+      function getParameterByName(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+          results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return "";
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+      }
+
+      var sourcePath = getParameterByName("p");
+      var siteRoot = new URL("../", window.location.href);
+      var sourceUrl = sourcePath ? new URL(sourcePath, siteRoot) : null;
+
+      // Remark changes the hash through history.replaceState. When the slide
+      // source needs a <base> directory for relative images, a relative hash
+      // such as "#1" can accidentally move the browser from /slide-player.html?p=...
+      // to the source directory. Keep the player URL stable.
+      var playerPath = window.location.pathname;
+      var playerSearch = window.location.search;
+      var nativeReplaceState = window.history.replaceState.bind(window.history);
+      window.history.replaceState = function (state, title, url) {
+        if (typeof url === "string" && url.charAt(0) === "#") {
+          url = playerPath + playerSearch + url;
+        }
+        return nativeReplaceState(state, title, url);
+      }
+
+      // Course Markdown uses paths such as ./fig/...; resolve them from the
+      // course directory even though all slides use this root player.
+      if (sourceUrl) {
+        var base = document.createElement("base");
+        base.href = new URL(".", sourceUrl).href;
+        document.head.appendChild(base);
+      }
+
+      var options = {
+        sourceUrl: sourceUrl ? sourceUrl.href : null,
+        highlightStyle: "tomorrow",
+        ratio: "4:3",
+      };
+      var printPdfMode = getParameterByName("print-pdf") !== null;
+
+      function enablePrintPdfMode() {
+        document.documentElement.classList.add("print-pdf-mode");
+        document.body.classList.add("print-pdf-mode");
+      }
+
+      function waitForSlidesAndEnablePrintPdfMode() {
+        if (!printPdfMode) return;
+        if (document.querySelector(".remark-slide-container")) {
+          enablePrintPdfMode();
+          window.dispatchEvent(new Event("resize"));
+          return;
+        }
+        window.setTimeout(waitForSlidesAndEnablePrintPdfMode, 100);
+      }
+
+      var renderMath = function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false },
+          ],
+        });
+      };
+      var slideshow = remark.create(options, renderMath);
+      waitForSlidesAndEnablePrintPdfMode();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "title": "AI 技术和算法导论",
+  "home": "ai.html",
+  "fullBookCatalog": "book-index.md",
+  "bookCatalogs": [
+    {"prefix": "1-ai-concepts/book/", "catalog": "1-ai-concepts/book/index.md"},
+    {"prefix": "2-machine-learning/book/", "catalog": "2-machine-learning/book/index.md"},
+    {"prefix": "3-computer-vision/book/", "catalog": "3-computer-vision/book/index.md"}
+  ]
+}
