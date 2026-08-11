@@ -1673,4 +1673,3 @@ AI 适合聚合事件、检测异常、检索案例和提出排查顺序；人�
 ### 延伸材料
 
 - [课堂课件：铁路视觉与智能运维](../../../viewer/slide-player.html?p=13-1-ai%2F3-computer-vision%2F6-lecture-railway-vision.md)
-- [原始参考资料（PDF）](../pdf/6-9-railway-aiops-source.pdf)
