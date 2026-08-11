@@ -1,10 +1,6 @@
----
-title: Transformer｜核心知识
----
-
 # Transformer
 
-### 一百三十、Transformer综合了注意力、前馈网络和残差连接
+### 一、Transformer综合了注意力、前馈网络和残差连接
 
 **Transformer通过重复堆叠注意力模块，形成了现代大模型的核心结构。**
 

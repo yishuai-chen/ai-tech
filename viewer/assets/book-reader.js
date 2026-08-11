@@ -115,6 +115,9 @@
             image.src = new URL(image.getAttribute("src"), sourceUrl).href;
             image.loading = "lazy";
         });
+        fragment.querySelectorAll("video[src], video source[src]").forEach((source) => {
+            source.src = new URL(source.getAttribute("src"), sourceUrl).href;
+        });
         fragment.querySelectorAll("a[href]").forEach((link) => {
             const raw = link.getAttribute("href");
             if (!raw || raw.startsWith("#")) return;

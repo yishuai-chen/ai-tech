@@ -53,13 +53,13 @@ Seq2Seq 模型中 Attention 机制的实现首先做的是计算Context 向量�
 
 第一步：计算对齐分（Alignment Score）
 
-在这一步，使用各个单词的编码状态 $$h_t$$ 和解码状态 $$s_l$$ 进行计算，得到“对齐分”（Alignment Score）。然后，对这些得分进行 Softmax 处理，得到各个单词的 Attention 权重。公式描述如下：
+在这一步，使用各个单词的编码状态 $h_t$ 和解码状态 $s_l$ 进行计算，得到“对齐分”（Alignment Score）。然后，对这些得分进行 Softmax 处理，得到各个单词的 Attention 权重。公式描述如下：
 
 $$
 e_{ij} = f(s_{i-1}, h_j)
 $$
 
-这里的 $$f$$ 是一个打分函数，通常可以选择点积（Dot Product）、双线性函数（Bilinear Function）或多层感知机（Multi-layer Perceptron, MLP）。
+这里的 $f$ 是一个打分函数，通常可以选择点积（Dot Product）、双线性函数（Bilinear Function）或多层感知机（Multi-layer Perceptron, MLP）。
 
 然后，对对齐分进行 Softmax 处理，得到 Attention 权重：
 $$
@@ -71,14 +71,14 @@ $$
 a_i = \sum_j \alpha_{ij} h_j
 $$
 
-即使用得到的 Attention 权重对编码状态 $$h_t$$ 进行加权，生成 Context 向量 $$a$$。
+即使用得到的 Attention 权重对编码状态 $h_t$ 进行加权，生成 Context 向量 $a$。
 
 得到了 Context 向量后，用它进行以下两方面工作：
 
 第一，解码器更新
-将 Context 向量 $$a_i$$、解码状态 $$s_{i-1}$$ 和输入单词 $$x_i$$ 送入解码神经元，得到新的解码状态 $$s_i$$。然后将其传递到下一层 RNN。
+将 Context 向量 $a_i$、解码状态 $s_{i-1}$ 和输入单词 $x_i$ 送入解码神经元，得到新的解码状态 $s_i$。然后将其传递到下一层 RNN。
 
-第二，输出：基于 Context 向量 $$a_i$$ 和解码状态 $$s_i$$，生成输出 $$y_i$$。
+第二，输出：基于 Context 向量 $a_i$ 和解码状态 $s_i$，生成输出 $y_i$。
 
 这就是 Seq2Seq 模型中的 Attention 机制。Attention 机制最初就是这么被提出来的。
 
@@ -90,7 +90,7 @@ $$
 
 下面是自注意力机制（Self-Attention）模型的基本公式描述。以文本处理为例。
 
-首先，对于输入序列中的每个单词，我们计算其 Query、Key 和 Value。具体来说，对于每个输入向量 $$x_i$$，我们通过线性变换得到：
+首先，对于输入序列中的每个单词，我们计算其 Query、Key 和 Value。具体来说，对于每个输入向量 $x_i$，我们通过线性变换得到：
 
 $$
 Q_i = W^Q x_i + b^Q
@@ -102,23 +102,23 @@ $$
 V_i = W^V x_i + b^V
 $$
 
-其中，$$W^Q$$、$$W^K$$、$$W^V$$ 是用于生成 Query、Key 和 Value 的权重矩阵，$$b^Q$$、$$b^K$$、$$b^V$$ 是对应的偏置项。
+其中，$W^Q$、$W^K$、$W^V$ 是用于生成 Query、Key 和 Value 的权重矩阵，$b^Q$、$b^K$、$b^V$ 是对应的偏置项。
 
-接下来，我们计算每个 Query 和所有 Key 之间的点积，得到注意力得分 $$e_{ij}$$：
+接下来，我们计算每个 Query 和所有 Key 之间的点积，得到注意力得分 $e_{ij}$：
 
 $$
 e_{ij} = \frac{Q_i \cdot K_j}{\sqrt{d_k}}
 $$
 
-其中，$$d_k$$ 是 Key 向量的维度。
+其中，$d_k$ 是 Key 向量的维度。
 
-这个点积的结果再通过 Softmax 函数，得到注意力权重 $$\alpha_{ij}$$：
+这个点积的结果再通过 Softmax 函数，得到注意力权重 $\alpha_{ij}$：
 
 $$
 \alpha_{ij} = \text{softmax}(e_{ij})
 $$
 
-最后，我们使用这些注意力权重对 Value 进行加权求和，得到每个单词的输出表示 $$z_i$$：
+最后，我们使用这些注意力权重对 Value 进行加权求和，得到每个单词的输出表示 $z_i$：
 
 $$
 z_i = \sum_j \alpha_{ij} V_j
@@ -146,4 +146,3 @@ $$
 - AI4All Model - RNN Transformer PPT
 
 <br/>
-
